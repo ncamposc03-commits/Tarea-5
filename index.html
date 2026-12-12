@@ -1,0 +1,2020 @@
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frisch und lecker! – Adjektivdeklination nach dem Nullartikel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-cream: #F6F1E9;
+      --bg-cream-soft: #EFE8DC;
+      --card-bg: #FFFDF9;
+      --sage: #3F6B66;
+      --sage-dark: #2E514D;
+      --sage-light: #E7EFEA;
+      --terracotta: #C77B58;
+      --terracotta-dark: #A96140;
+      --terracotta-light: #F7ECE6;
+      --correct-bg: #E3F1E6;
+      --correct-border: #2E7D46;
+      --correct-text: #1F5C32;
+      --wrong-bg: #FBE4DF;
+      --wrong-border: #B84233;
+      --wrong-text: #8A291E;
+      --ink: #272523;
+      --ink-muted: #5C5752;
+      --border: #DFD7C8;
+      --focus-ring: #2E514D;
+      --shadow-soft: 0 8px 24px rgba(39, 37, 35, 0.06);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: linear-gradient(165deg, var(--bg-cream) 0%, var(--bg-cream-soft) 100%);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    button, input, select {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand-compact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--sage-dark);
+      background: none;
+      border: none;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--sage-dark);
+      border-color: var(--sage-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+      border-color: var(--terracotta);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--terracotta-dark);
+      border-color: var(--terracotta-dark);
+    }
+
+    .btn-outline {
+      background-color: var(--card-bg);
+      color: var(--sage-dark);
+      border-color: var(--sage);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--sage-light);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--bg-cream);
+    }
+
+    .btn-small {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+    }
+
+    .hero-card {
+      padding: 32px 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background-color: var(--sage-light);
+      color: var(--sage-dark);
+    }
+
+    .badge-terra {
+      background-color: var(--terracotta-light);
+      color: var(--terracotta-dark);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      color: var(--sage-dark);
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      margin: 0 0 18px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 18px 0 24px;
+    }
+
+    .info-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .info-box h2 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--sage-dark);
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    .mode-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .mode-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      transition: border-color 0.15s ease;
+    }
+
+    .mode-card:hover {
+      border-color: var(--sage);
+    }
+
+    .mode-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .mode-tag {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--terracotta-dark);
+      margin-bottom: 4px;
+    }
+
+    .dua-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .dua-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border-left: 4px solid var(--sage);
+    }
+
+    .dua-item strong {
+      display: block;
+      font-family: 'Nunito', system-ui, sans-serif;
+      color: var(--sage-dark);
+      margin-bottom: 4px;
+    }
+
+    .dua-item ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+
+    .grammar-panel {
+      border: 2px solid var(--sage);
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .grammar-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+    }
+
+    table.declension-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.98rem;
+      min-width: 440px;
+    }
+
+    table.declension-table th,
+    table.declension-table td {
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      text-align: center;
+    }
+
+    table.declension-table th {
+      background-color: var(--sage);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    table.declension-table tbody th {
+      background-color: var(--sage-light);
+      color: var(--sage-dark);
+      text-align: left;
+    }
+
+    .ending-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background-color: var(--terracotta-light);
+      color: var(--terracotta-dark);
+      font-weight: 800;
+    }
+
+    .examples-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .example-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .example-card .case-label {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--terracotta-dark);
+      text-transform: uppercase;
+    }
+
+    .example-card .de-sentence {
+      font-weight: 600;
+      font-size: 1.02rem;
+      margin: 4px 0 8px;
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      font-family: 'Nunito', system-ui, sans-serif;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: #E4DDD0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage);
+      transition: width 0.25s ease;
+    }
+
+    .feedback-banner {
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-cream);
+      margin-bottom: 18px;
+      font-family: 'Nunito', system-ui, sans-serif;
+    }
+
+    .feedback-banner.is-success {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .feedback-banner.is-error {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .feedback-banner.is-info {
+      background: var(--terracotta-light);
+      border-color: var(--terracotta);
+      color: #6E3920;
+    }
+
+    .matching-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .matching-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-col-title {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .match-btn:hover:not(:disabled) {
+      border-color: var(--sage);
+      background: var(--bg-cream);
+    }
+
+    .match-btn.is-selected {
+      border-color: var(--terracotta);
+      background: var(--terracotta-light);
+    }
+
+    .match-btn.is-matched {
+      border-color: var(--correct-border);
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      cursor: default;
+    }
+
+    .match-btn.is-mismatch {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: var(--bg-cream);
+      border-radius: var(--radius-md);
+      font-family: 'Nunito', system-ui, sans-serif;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn.is-active {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .exercise-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+    }
+
+    .exercise-row.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .exercise-row.is-incorrect {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .sentence-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 1.12rem;
+      flex: 1 1 420px;
+    }
+
+    .ex-num {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--sage-dark);
+      margin-right: 4px;
+    }
+
+    .food-icon {
+      font-size: 1.2rem;
+      margin-right: 2px;
+    }
+
+    .gap-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      vertical-align: middle;
+    }
+
+    .adj-stem {
+      font-weight: 600;
+    }
+
+    .gap-input {
+      width: 68px;
+      min-height: 40px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 2px solid var(--sage);
+      border-radius: 8px;
+      padding: 4px 6px;
+    }
+
+    .gap-input.state-correct {
+      background: #FFFFFF;
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .gap-input.state-incorrect {
+      background: #FFFFFF;
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .gap-sup {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--terracotta-dark);
+      position: relative;
+      top: -0.55em;
+      margin-left: 1px;
+    }
+
+    .mark-symbol {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .mark-symbol.ok {
+      color: var(--correct-text);
+    }
+
+    .mark-symbol.bad {
+      color: var(--wrong-text);
+    }
+
+    .noun-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .noun-trigger {
+      background: none;
+      border: none;
+      border-bottom: 2px dashed var(--sage);
+      padding: 0 2px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: inherit;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: help;
+    }
+
+    .noun-trigger:hover,
+    .noun-trigger:focus-visible {
+      color: var(--sage-dark);
+      background: var(--sage-light);
+      border-radius: 4px;
+    }
+
+    .noun-tooltip {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      white-space: nowrap;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      pointer-events: none;
+    }
+
+    .noun-wrapper:hover .noun-tooltip,
+    .noun-wrapper.is-open .noun-tooltip {
+      display: block;
+    }
+
+    .row-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-explanation {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      border-left: 3px solid var(--terracotta);
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .audio-note {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Kopfzeile -->
+    <header class="top-bar" role="banner">
+      <button type="button" class="brand-compact" id="btnHome" aria-label="Zur Startseite gehen">
+        <span aria-hidden="true">🥗</span>
+        <span>Frisch und lecker!</span>
+      </button>
+      <nav class="nav-actions" aria-label="Hauptnavigation">
+        <button type="button" class="btn btn-outline btn-small" id="btnNavMatching">
+          Zuordnen
+        </button>
+        <button type="button" class="btn btn-outline btn-small" id="btnNavGapFill">
+          Endungen ergänzen
+        </button>
+        <button type="button" class="btn btn-secondary btn-small" id="btnToggleGrammar" aria-expanded="false" aria-controls="grammarPanel">
+          Grammatik-Hilfe
+        </button>
+      </nav>
+    </header>
+
+    <!-- Grammatik-Hilfe (Erklärungen auf Spanisch wie gewünscht) -->
+    <section id="grammarPanel" class="grammar-panel" aria-label="Ayuda gramatical" hidden>
+      <div class="grammar-header">
+        <div>
+          <span class="badge badge-terra">Grammatik-Hilfe · Nivel A2+</span>
+          <h2 style="margin-top: 6px;">Declinación fuerte sin artículo (Nullartikel)</h2>
+        </div>
+        <button type="button" class="btn btn-ghost btn-small" id="btnCloseGrammar">Schließen</button>
+      </div>
+      <p style="margin: 0 0 10px;">
+        Cuando un sustantivo va sin artículo (por ejemplo, con alimentos incontables o en plural genérico), el adjetivo suele llevar la marca de caso y género/número de la <strong>declinación fuerte</strong>.
+      </p>
+      <p style="margin: 0 0 10px; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.94rem; color: var(--ink-muted);">
+        Fíjate en que en <strong>Nominativ</strong> y <strong>Akkusativ</strong> el femenino, el neutro y el plural mantienen la misma terminación, y solo cambia el <strong>Maskulinum</strong> (<em>-er</em> → <em>-en</em>). En <strong>Dativ</strong>, el masculino y el neutro toman <em>-em</em>, el femenino <em>-er</em> y el plural <em>-en</em>.
+      </p>
+
+      <div class="table-wrap">
+        <table class="declension-table">
+          <thead>
+            <tr>
+              <th scope="col">Kasus</th>
+              <th scope="col">Maskulin</th>
+              <th scope="col">Feminin</th>
+              <th scope="col">Neutrum</th>
+              <th scope="col">Plural</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Nominativ</th>
+              <td><span class="ending-pill">-er</span></td>
+              <td><span class="ending-pill">-e</span></td>
+              <td><span class="ending-pill">-es</span></td>
+              <td><span class="ending-pill">-e</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Akkusativ</th>
+              <td><span class="ending-pill">-en</span></td>
+              <td><span class="ending-pill">-e</span></td>
+              <td><span class="ending-pill">-es</span></td>
+              <td><span class="ending-pill">-e</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Dativ</th>
+              <td><span class="ending-pill">-em</span></td>
+              <td><span class="ending-pill">-er</span></td>
+              <td><span class="ending-pill">-em</span></td>
+              <td><span class="ending-pill">-en</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size: 1.08rem; margin-bottom: 6px;">Ejemplos con alimentos</h3>
+      <div class="examples-list" id="grammarExamplesContainer"></div>
+    </section>
+
+    <main id="mainContent">
+      <!-- STARTSEITE -->
+      <section id="startScreen" class="card hero-card" aria-labelledby="mainTitle">
+        <div class="badge-row">
+          <span class="badge">Deutsch B1 (einfach)</span>
+          <span class="badge badge-terra">Lebensmittel &amp; Essgewohnheiten</span>
+          <span class="badge">Nullartikel · Nominativ, Akkusativ &amp; Dativ</span>
+        </div>
+
+        <h1 id="mainTitle" class="hero-title">Frisch und lecker!</h1>
+        <p class="hero-subtitle">Adjektivdeklination nach dem Nullartikel</p>
+
+        <p style="margin: 0 0 12px;">
+          Willkommen! In dieser interaktiven Übung lernst und trainierst du die <strong>Adjektivendungen ohne Artikel</strong> zum Thema <strong>Lebensmittel und Essgewohnheiten</strong>. Du übst Nominativ, Akkusativ und Dativ.
+        </p>
+
+        <div class="hero-grid">
+          <div class="info-box">
+            <h2>Lernziel</h2>
+            <p>
+              Du erkennst und schreibst die richtigen Adjektivendungen passend zum <strong>Kasus</strong> (<em>Nominativ, Akkusativ, Dativ</em>) und zum <strong>Genus oder Plural</strong> (<em>Maskulin, Feminin, Neutrum, Plural</em>) beim Essen und Einkaufen.
+            </p>
+          </div>
+          <div class="info-box">
+            <h2>In deinem eigenen Tempo</h2>
+            <p>
+              Du wählst selbst die Übung, hörst die Sätze auf Deutsch, nutzt bei Bedarf Tipps oder die Grammatik-Hilfe und arbeitest Schritt für Schritt weiter.
+            </p>
+          </div>
+        </div>
+
+        <h2 style="font-size: 1.3rem; margin-bottom: 4px;">Wähle eine Übung</h2>
+        <div class="mode-cards">
+          <div class="mode-card">
+            <div>
+              <div class="mode-tag">Übung 1 · 10 Paare</div>
+              <h3>Zuordnen</h3>
+              <p style="margin: 8px 0 0; font-size: 0.95rem;">
+                Verbinde deutsche Ausdrücke zum Thema Essen mit der passenden spanischen Übersetzung und sieh sofort das Ergebnis.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnStartMatching">
+              Zuordnen starten
+            </button>
+          </div>
+
+          <div class="mode-card">
+            <div>
+              <div class="mode-tag">Übung 2 · 20 Sätze</div>
+              <h3>Endungen ergänzen</h3>
+              <p style="margin: 8px 0 0; font-size: 0.95rem;">
+                Ergänze nur die Adjektivendung in Sätzen über Lebensmittel, prüfe Kasus und Genus beim Nomen und bekomme passende Hilfe.
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="btnStartGapFill">
+              Endungen ergänzen starten
+            </button>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border);">
+          <h2 style="font-size: 1.2rem; margin-bottom: 4px;">Lernhilfen und Zugänglichkeit</h2>
+          <div class="dua-grid">
+            <div class="dua-item">
+              <strong>Verschiedene Zugänge</strong>
+              <ul>
+                <li>Übersichtstabelle und Beispielsätze</li>
+                <li>Lebensmittel-Symbole und Alltagssätze</li>
+                <li>Vertonung der ganzen Sätze auf Deutsch</li>
+              </ul>
+            </div>
+            <div class="dua-item">
+              <strong>Verschiedene Übungsformen</strong>
+              <ul>
+                <li>Paare in zwei Spalten verbinden</li>
+                <li>Endungen schreiben mit Tipps und Hilfen</li>
+                <li>Grammatik-Hilfe jederzeit abrufbar</li>
+              </ul>
+            </div>
+            <div class="dua-item">
+              <strong>Motivation und Eigenständigkeit</strong>
+              <ul>
+                <li>Freie Wahl der Übung und des Tempos</li>
+                <li>Sichtbarer Fortschritt und passende Aufgaben</li>
+                <li>Freundliche Rückmeldung ohne harte Strafen</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÜBUNG 1: ZUORDNEN -->
+      <section id="matchingScreen" class="card" aria-labelledby="matchingTitle" hidden>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
+          <div>
+            <span class="badge">Übung 1 · Zuordnen</span>
+            <h2 id="matchingTitle" style="margin-top: 6px; font-size: 1.6rem;">Verbinde Deutsch und Spanisch</h2>
+          </div>
+          <button type="button" class="btn btn-ghost btn-small" id="btnMatchingToStart">← Startseite</button>
+        </div>
+
+        <p style="margin: 0 0 14px;">
+          Wähle links einen deutschen Ausdruck und rechts die passende Bedeutung auf Spanisch. Achte auf die Endung je nach Kasus, Genus oder Plural.
+        </p>
+
+        <div class="status-strip">
+          <div>
+            <strong>Punkte:</strong> <span id="matchScore">0</span> richtig ·
+            <strong>Fehlversuche:</strong> <span id="matchMistakes">0</span> ·
+            <strong>Fortschritt:</strong> <span id="matchProgressText">0 / 10 Paare</span>
+            <div class="progress-bar-track" style="width: 220px; max-width: 100%;">
+              <div class="progress-bar-fill" id="matchProgressBar"></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-small" id="btnResetMatching">Neu mischen</button>
+        </div>
+
+        <div id="matchingFeedback" class="feedback-banner" role="status" aria-live="polite">
+          Wähle zuerst einen deutschen Ausdruck und danach die passende Übersetzung.
+        </div>
+
+        <div class="matching-columns">
+          <div>
+            <div class="match-col-title">Deutsch (ohne Artikel)</div>
+            <div class="match-list" id="matchGermanCol"></div>
+          </div>
+          <div>
+            <div class="match-col-title">Spanisch</div>
+            <div class="match-list" id="matchSpanishCol"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÜBUNG 2: ENDUNGEN ERGÄNZEN -->
+      <section id="gapFillScreen" class="card" aria-labelledby="gapFillTitle" hidden>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
+          <div>
+            <span class="badge badge-terra">Hauptübung · Endungen ergänzen</span>
+            <h2 id="gapFillTitle" style="margin-top: 6px; font-size: 1.6rem;">Ergänze die Endungen der Adjektive</h2>
+          </div>
+          <button type="button" class="btn btn-ghost btn-small" id="btnGapToStart">← Startseite</button>
+        </div>
+
+        <p style="margin: 0 0 14px;">
+          Schreibe <strong>nur die Endung</strong> (zum Beispiel <code>er</code>, <code>en</code>, <code>em</code>, <code>es</code> oder <code>e</code>) in das Feld. Fahre mit der Maus über das Nomen oder tippe darauf, um <strong>Kasus</strong> und <strong>Genus/Plural</strong> zu sehen (die Lösung steht dort nicht).
+        </p>
+
+        <div class="status-strip">
+          <div>
+            <strong>Ergebnis:</strong> <span id="gapScoreSummary">Noch nicht geprüft (0 von 20)</span> ·
+            <strong>Stufe:</strong> <span id="adaptiveLevelLabel" class="badge">Grundstufe</span>
+            <div class="progress-bar-track" style="width: 240px; max-width: 100%;">
+              <div class="progress-bar-fill" id="gapProgressBar"></div>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn btn-outline btn-small" id="btnRequestHint">Tipp zeigen</button>
+            <button type="button" class="btn btn-outline btn-small" id="btnOpenGrammarFromGap">Tabelle öffnen</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group" role="group" aria-label="Sätze filtern">
+            <span style="font-weight: 700; font-size: 0.88rem;">Auswahl:</span>
+            <button type="button" class="chip-btn is-active" data-filter="all">Alle (20)</button>
+            <button type="button" class="chip-btn" data-filter="foundational">Einstieg (1–10)</button>
+            <button type="button" class="chip-btn" data-filter="complex">Mehr Dativ (11–20)</button>
+            <button type="button" class="chip-btn" data-filter="errors">Noch offen / Fehler</button>
+          </div>
+          <div style="font-size: 0.85rem; color: var(--ink-muted);">
+            Mit Enter zum nächsten Feld
+          </div>
+        </div>
+
+        <div id="gapFeedback" class="feedback-banner" role="status" aria-live="polite">
+          Fülle die Lücken aus und klicke auf <strong>Prüfen</strong>.
+        </div>
+
+        <div id="exercisesContainer" class="exercise-list"></div>
+
+        <div class="action-bar">
+          <button type="button" class="btn btn-primary" id="btnCheckAnswers">Prüfen</button>
+          <button type="button" class="btn btn-ghost" id="btnResetGapFill">Neu starten</button>
+        </div>
+
+        <p class="audio-note" id="audioStatusNote">
+          Audio: Klicke bei einem Satz auf „Anhören“, um den ganzen Satz auf Deutsch (de-DE) zu hören, falls dein Browser das unterstützt.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATEN, TEXTE, AUFGABEN UND LÖSUNGEN
+    // =========================================================================
+
+    const GRAMMAR_EXAMPLES = [
+      {
+        kasus: "Nominativ · Maskulinum",
+        german: "Frischer Fisch schmeckt gut.",
+        spanish: "El pescado fresco está rico."
+      },
+      {
+        kasus: "Akkusativ · Maskulinum",
+        german: "Ich kaufe frischen Fisch.",
+        spanish: "Compro pescado fresco."
+      },
+      {
+        kasus: "Dativ · Neutrum",
+        german: "Ich koche mit frischem Gemüse.",
+        spanish: "Cocino con verdura fresca."
+      }
+    ];
+
+    const FEEDBACK_MESSAGES = {
+      correct: "Sehr gut! Das ist richtig!",
+      incorrect: "Nicht ganz! Schau dir den Kasus und das Genus noch einmal an.",
+      hint: "Tipp: Achte auf den Kasus und das Genus des Nomens.",
+      explanationPrefix: "Erklärung:"
+    };
+
+    const MATCHING_PAIRS = [
+      { id: "p1", german: "frischer Fisch", spanish: "pescado fresco", hint: "Nominativ · Maskulinum (-er)" },
+      { id: "p2", german: "frische Milch", spanish: "leche fresca", hint: "Nominativ / Akkusativ · Femininum (-e)" },
+      { id: "p3", german: "frisches Gemüse", spanish: "verdura fresca", hint: "Nominativ / Akkusativ · Neutrum (-es)" },
+      { id: "p4", german: "frische Tomaten", spanish: "tomates frescos", hint: "Nominativ / Akkusativ · Plural (-e)" },
+      { id: "p5", german: "frischen Fisch", spanish: "pescado fresco (objeto directo)", hint: "Akkusativ · Maskulinum (-en)" },
+      { id: "p6", german: "frische Äpfel", spanish: "manzanas frescas", hint: "Nominativ / Akkusativ · Plural (-e)" },
+      { id: "p7", german: "mit frischem Brot", spanish: "con pan fresco", hint: "Dativ · Neutrum (-em)" },
+      { id: "p8", german: "mit frischen Kräutern", spanish: "con hierbas frescas", hint: "Dativ · Plural (-en)" },
+      { id: "p9", german: "mit kalter Milch", spanish: "con leche fría", hint: "Dativ · Femininum (-er)" },
+      { id: "p10", german: "mit reifen Bananen", spanish: "con plátanos maduros", hint: "Dativ · Plural (-en)" }
+    ];
+
+    const GAP_FILL_EXERCISES = [
+      {
+        id: 1,
+        icon: "🐟",
+        before: "",
+        stem: "frisch",
+        ending: "er",
+        noun: "Fisch",
+        after: "schmeckt gut.",
+        fullGerman: "Frischer Fisch schmeckt gut.",
+        kasus: "Nominativ",
+        genusOrNumber: "Maskulinum",
+        complexity: "foundational",
+        explanation: "Fisch es Maskulinum. En Nominativ sin artículo, el adjetivo recibe la terminación -er."
+      },
+      {
+        id: 2,
+        icon: "🥛",
+        before: "",
+        stem: "frisch",
+        ending: "e",
+        noun: "Milch",
+        after: "ist gesund.",
+        fullGerman: "Frische Milch ist gesund.",
+        kasus: "Nominativ",
+        genusOrNumber: "Femininum",
+        complexity: "foundational",
+        explanation: "Milch es Femininum. En Nominativ sin artículo, el adjetivo termina en -e."
+      },
+      {
+        id: 3,
+        icon: "🥦",
+        before: "",
+        stem: "frisch",
+        ending: "es",
+        noun: "Gemüse",
+        after: "ist lecker.",
+        fullGerman: "Frisches Gemüse ist lecker.",
+        kasus: "Nominativ",
+        genusOrNumber: "Neutrum",
+        complexity: "foundational",
+        explanation: "Gemüse es Neutrum. Im Nominativ und Akkusativ bekommt das Adjektiv die Endung -es."
+      },
+      {
+        id: 4,
+        icon: "🍅",
+        before: "",
+        stem: "frisch",
+        ending: "e",
+        noun: "Tomaten",
+        after: "sind teuer.",
+        fullGerman: "Frische Tomaten sind teuer.",
+        kasus: "Nominativ",
+        genusOrNumber: "Plural",
+        complexity: "foundational",
+        explanation: "Tomaten está en Plural sin artículo. En Nominativ plural el adjetivo lleva -e."
+      },
+      {
+        id: 5,
+        icon: "🐟",
+        before: "Ich kaufe",
+        stem: "frisch",
+        ending: "en",
+        noun: "Fisch.",
+        after: "",
+        fullGerman: "Ich kaufe frischen Fisch.",
+        kasus: "Akkusativ",
+        genusOrNumber: "Maskulinum",
+        complexity: "foundational",
+        explanation: "Fisch es objeto directo (Akkusativ) y Maskulinum. En Akkusativ masculino fuerte la terminación es -en."
+      },
+      {
+        id: 6,
+        icon: "🍓",
+        before: "Sie isst",
+        stem: "frisch",
+        ending: "e",
+        noun: "Erdbeeren.",
+        after: "",
+        fullGerman: "Sie isst frische Erdbeeren.",
+        kasus: "Akkusativ",
+        genusOrNumber: "Plural",
+        complexity: "foundational",
+        explanation: "Erdbeeren está en Plural (Akkusativ). Sin artículo, el plural en Nominativ y Akkusativ lleva -e."
+      },
+      {
+        id: 7,
+        icon: "🍞",
+        before: "Wir brauchen",
+        stem: "frisch",
+        ending: "es",
+        noun: "Brot.",
+        after: "",
+        fullGerman: "Wir brauchen frisches Brot.",
+        kasus: "Akkusativ",
+        genusOrNumber: "Neutrum",
+        complexity: "foundational",
+        explanation: "Brot es Neutrum en Akkusativ. Sin artículo, el adjetivo neutro en Akkusativ toma -es."
+      },
+      {
+        id: 8,
+        icon: "☕",
+        before: "Er trinkt",
+        stem: "kalt",
+        ending: "en",
+        noun: "Kaffee.",
+        after: "",
+        fullGerman: "Er trinkt kalten Kaffee.",
+        kasus: "Akkusativ",
+        genusOrNumber: "Maskulinum",
+        complexity: "foundational",
+        explanation: "Kaffee es Maskulinum y funciona como objeto directo (Akkusativ), por lo que recibe -en."
+      },
+      {
+        id: 9,
+        icon: "🍲",
+        before: "Ich esse",
+        stem: "warm",
+        ending: "e",
+        noun: "Suppe.",
+        after: "",
+        fullGerman: "Ich esse warme Suppe.",
+        kasus: "Akkusativ",
+        genusOrNumber: "Femininum",
+        complexity: "foundational",
+        explanation: "Suppe es Femininum. En Akkusativ singular sin artículo, el adjetivo femenino termina en -e."
+      },
+      {
+        id: 10,
+        icon: "🍌",
+        before: "Sie kauft",
+        stem: "reif",
+        ending: "e",
+        noun: "Bananen.",
+        after: "",
+        fullGerman: "Sie kauft reife Bananen.",
+        kasus: "Akkusativ",
+        genusOrNumber: "Plural",
+        complexity: "foundational",
+        explanation: "Bananen está en Plural (Akkusativ). Con Nullartikel, el plural en Akkusativ lleva -e."
+      },
+      {
+        id: 11,
+        icon: "🥕",
+        before: "Ich koche mit",
+        stem: "frisch",
+        ending: "em",
+        noun: "Gemüse.",
+        after: "",
+        fullGerman: "Ich koche mit frischem Gemüse.",
+        kasus: "Dativ",
+        genusOrNumber: "Neutrum",
+        complexity: "complex",
+        explanation: "Gemüse es Neutrum y va tras 'mit' (Dativ). En Dativ neutro fuerte la terminación es -em."
+      },
+      {
+        id: 12,
+        icon: "🌿",
+        before: "Wir würzen den Salat mit",
+        stem: "frisch",
+        ending: "en",
+        noun: "Kräutern.",
+        after: "",
+        fullGerman: "Wir würzen den Salat mit frischen Kräutern.",
+        kasus: "Dativ",
+        genusOrNumber: "Plural",
+        complexity: "complex",
+        explanation: "Kräutern está en Dativ Plural (tras 'mit'). En Dativ plural fuerte el adjetivo toma -en."
+      },
+      {
+        id: 13,
+        icon: "🫒",
+        before: "Er kocht mit",
+        stem: "gut",
+        ending: "em",
+        noun: "Olivenöl.",
+        after: "",
+        fullGerman: "Er kocht mit gutem Olivenöl.",
+        kasus: "Dativ",
+        genusOrNumber: "Neutrum",
+        complexity: "complex",
+        explanation: "Olivenöl es Neutrum en Dativ (tras 'mit'). Sin artículo, el adjetivo neutro en Dativ lleva -em."
+      },
+      {
+        id: 14,
+        icon: "🥛",
+        before: "Sie bereitet das Essen mit",
+        stem: "frisch",
+        ending: "er",
+        noun: "Sahne",
+        after: "zu.",
+        fullGerman: "Sie bereitet das Essen mit frischer Sahne zu.",
+        kasus: "Dativ",
+        genusOrNumber: "Femininum",
+        complexity: "complex",
+        explanation: "Sahne es Femininum en Dativ (tras 'mit'). En Dativ femenino fuerte la terminación es -er."
+      },
+      {
+        id: 15,
+        icon: "🥘",
+        before: "Das Gericht schmeckt mit",
+        stem: "gebraten",
+        ending: "em",
+        noun: "Gemüse",
+        after: "besser.",
+        fullGerman: "Das Gericht schmeckt mit gebratenem Gemüse besser.",
+        kasus: "Dativ",
+        genusOrNumber: "Neutrum",
+        complexity: "complex",
+        explanation: "Gemüse es Neutrum en Dativ (tras 'mit'). El participio/adjetivo 'gebraten' toma la terminación -em."
+      },
+      {
+        id: 16,
+        icon: "🧈",
+        before: "Zum Frühstück esse ich Brot mit",
+        stem: "salzig",
+        ending: "er",
+        noun: "Butter.",
+        after: "",
+        fullGerman: "Zum Frühstück esse ich Brot mit salziger Butter.",
+        kasus: "Dativ",
+        genusOrNumber: "Femininum",
+        complexity: "complex",
+        explanation: "Butter es Femininum en Dativ (tras 'mit'). En Dativ femenino la terminación fuerte es -er."
+      },
+      {
+        id: 17,
+        icon: "🍎",
+        before: "Sie backt Kuchen mit",
+        stem: "süß",
+        ending: "en",
+        noun: "Äpfeln.",
+        after: "",
+        fullGerman: "Sie backt Kuchen mit süßen Äpfeln.",
+        kasus: "Dativ",
+        genusOrNumber: "Plural",
+        complexity: "complex",
+        explanation: "Äpfeln está en Dativ Plural (tras 'mit'). En Dativ plural fuerte el adjetivo lleva -en."
+      },
+      {
+        id: 18,
+        icon: "🍖",
+        before: "Er kocht eine Suppe mit",
+        stem: "mager",
+        ending: "em",
+        noun: "Fleisch.",
+        after: "",
+        fullGerman: "Er kocht eine Suppe mit magerem Fleisch.",
+        kasus: "Dativ",
+        genusOrNumber: "Neutrum",
+        complexity: "complex",
+        explanation: "Fleisch es Neutrum en Dativ (tras 'mit'). Sin artículo, el adjetivo neutro en Dativ toma -em."
+      },
+      {
+        id: 19,
+        icon: "🍚",
+        before: "Wir essen Reis mit",
+        stem: "frisch",
+        ending: "em",
+        noun: "Gemüse.",
+        after: "",
+        fullGerman: "Wir essen Reis mit frischem Gemüse.",
+        kasus: "Dativ",
+        genusOrNumber: "Neutrum",
+        complexity: "complex",
+        explanation: "Gemüse es Neutrum en Dativ (tras 'mit'). En Dativ neutro fuerte la terminación es -em."
+      },
+      {
+        id: 20,
+        icon: "🍰",
+        before: "Mit",
+        stem: "reif",
+        ending: "en",
+        noun: "Erdbeeren",
+        after: "schmeckt der Kuchen besonders gut.",
+        fullGerman: "Mit reifen Erdbeeren schmeckt der Kuchen besonders gut.",
+        kasus: "Dativ",
+        genusOrNumber: "Plural",
+        complexity: "complex",
+        explanation: "Erdbeeren está en Dativ Plural (tras 'Mit'). En Dativ plural fuerte el adjetivo lleva -en."
+      }
+    ];
+
+    // =========================================================================
+    // 2. ZUSTAND IM SPEICHER
+    // =========================================================================
+
+    const state = {
+      screen: "start",
+      grammarOpen: false,
+      selectedGermanId: null,
+      selectedSpanishId: null,
+      matchedIds: new Set(),
+      matchScore: 0,
+      matchMistakes: 0,
+      shuffledGerman: [],
+      shuffledSpanish: [],
+      userAnswers: {},
+      checkedStates: {},
+      lastCheckedCount: 0,
+      lastCorrectCount: 0,
+      consecutiveErrors: 0,
+      consecutiveCorrect: 0,
+      adaptiveLevel: "foundational",
+      activeFilter: "all",
+      showExplanations: false,
+      hintCount: 0
+    };
+
+    // =========================================================================
+    // 3. HILFSFUNKTIONEN UND SPRACHAUSGABE (de-DE)
+    // =========================================================================
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalizeEnding(raw) {
+      return String(raw || "")
+        .trim()
+        .toLowerCase()
+        .replace(/^-+/, "");
+    }
+
+    function speakGerman(text) {
+      if (!("speechSynthesis" in window)) {
+        updateAudioNote("Dein Browser unterstützt die Sprachausgabe leider nicht.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const germanVoice =
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("de-de")) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("de"));
+
+      if (germanVoice) {
+        utterance.voice = germanVoice;
+        utterance.lang = germanVoice.lang;
+        updateAudioNote(`Audio auf Deutsch (${germanVoice.name}): „${text}“`);
+      } else {
+        utterance.lang = "de-DE";
+        updateAudioNote(`Audio auf Deutsch (de-DE): „${text}“`);
+      }
+
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function updateAudioNote(msg) {
+      const el = document.getElementById("audioStatusNote");
+      if (el) el.textContent = msg;
+    }
+
+    if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION UND GRAMMATIK-HILFE
+    // =========================================================================
+
+    function renderGrammarExamples() {
+      const container = document.getElementById("grammarExamplesContainer");
+      container.innerHTML = "";
+      GRAMMAR_EXAMPLES.forEach((ex) => {
+        const card = document.createElement("div");
+        card.className = "example-card";
+
+        const label = document.createElement("div");
+        label.className = "case-label";
+        label.textContent = ex.kasus;
+
+        const de = document.createElement("div");
+        de.className = "de-sentence";
+        de.textContent = ex.german;
+
+        const es = document.createElement("div");
+        es.style.fontSize = "0.9rem";
+        es.style.color = "var(--ink-muted)";
+        es.style.marginBottom = "8px";
+        es.textContent = ex.spanish;
+
+        const audioBtn = document.createElement("button");
+        audioBtn.type = "button";
+        audioBtn.className = "btn btn-outline btn-small";
+        audioBtn.textContent = "🔊 Satz anhören";
+        audioBtn.addEventListener("click", () => speakGerman(ex.german));
+
+        card.append(label, de, es, audioBtn);
+        container.appendChild(card);
+      });
+    }
+
+    function setGrammarOpen(isOpen) {
+      state.grammarOpen = isOpen;
+      const panel = document.getElementById("grammarPanel");
+      const btn = document.getElementById("btnToggleGrammar");
+      panel.hidden = !isOpen;
+      btn.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) {
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function showScreen(targetScreen) {
+      state.screen = targetScreen;
+      document.getElementById("startScreen").hidden = targetScreen !== "start";
+      document.getElementById("matchingScreen").hidden = targetScreen !== "matching";
+      document.getElementById("gapFillScreen").hidden = targetScreen !== "gapfill";
+
+      if (targetScreen === "matching" && state.shuffledGerman.length === 0) {
+        initMatchingGame();
+      }
+      if (targetScreen === "gapfill") {
+        renderGapFillExercises();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 5. ÜBUNG 1: ZUORDNEN
+    // =========================================================================
+
+    function initMatchingGame() {
+      state.selectedGermanId = null;
+      state.selectedSpanishId = null;
+      state.matchedIds = new Set();
+      state.matchScore = 0;
+      state.matchMistakes = 0;
+      state.shuffledGerman = shuffleArray(MATCHING_PAIRS);
+      state.shuffledSpanish = shuffleArray(MATCHING_PAIRS);
+      renderMatchingBoard();
+      setMatchingFeedback("Wähle zuerst einen deutschen Ausdruck und danach die passende Übersetzung.", "");
+    }
+
+    function setMatchingFeedback(text, typeClass) {
+      const box = document.getElementById("matchingFeedback");
+      box.textContent = text;
+      box.className = "feedback-banner" + (typeClass ? " " + typeClass : "");
+    }
+
+    function renderMatchingBoard() {
+      const deCol = document.getElementById("matchGermanCol");
+      const esCol = document.getElementById("matchSpanishCol");
+      deCol.innerHTML = "";
+      esCol.innerHTML = "";
+
+      state.shuffledGerman.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "match-btn";
+        btn.dataset.id = item.id;
+        btn.dataset.side = "german";
+
+        const isMatched = state.matchedIds.has(item.id);
+        const isSelected = state.selectedGermanId === item.id;
+        if (isMatched) {
+          btn.classList.add("is-matched");
+          btn.disabled = true;
+        } else if (isSelected) {
+          btn.classList.add("is-selected");
+        }
+
+        const spanText = document.createElement("span");
+        spanText.textContent = item.german;
+
+        const rightTag = document.createElement("span");
+        rightTag.style.fontSize = "0.85rem";
+        rightTag.style.fontWeight = "800";
+        rightTag.textContent = isMatched ? "✓" : "🔊";
+
+        btn.append(spanText, rightTag);
+        btn.addEventListener("click", () => handleMatchSelect("german", item.id));
+        deCol.appendChild(btn);
+      });
+
+      state.shuffledSpanish.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "match-btn";
+        btn.dataset.id = item.id;
+        btn.dataset.side = "spanish";
+
+        const isMatched = state.matchedIds.has(item.id);
+        const isSelected = state.selectedSpanishId === item.id;
+        if (isMatched) {
+          btn.classList.add("is-matched");
+          btn.disabled = true;
+        } else if (isSelected) {
+          btn.classList.add("is-selected");
+        }
+
+        const spanText = document.createElement("span");
+        spanText.textContent = item.spanish;
+
+        const rightTag = document.createElement("span");
+        rightTag.style.fontSize = "0.9rem";
+        rightTag.style.fontWeight = "800";
+        rightTag.textContent = isMatched ? "✓" : "";
+
+        btn.append(spanText, rightTag);
+        btn.addEventListener("click", () => handleMatchSelect("spanish", item.id));
+        esCol.appendChild(btn);
+      });
+
+      const total = MATCHING_PAIRS.length;
+      const done = state.matchedIds.size;
+      document.getElementById("matchScore").textContent = String(state.matchScore);
+      document.getElementById("matchMistakes").textContent = String(state.matchMistakes);
+      document.getElementById("matchProgressText").textContent = `${done} / ${total} Paare`;
+      document.getElementById("matchProgressBar").style.width = `${(done / total) * 100}%`;
+    }
+
+    function handleMatchSelect(side, id) {
+      if (state.matchedIds.has(id)) return;
+
+      if (side === "german") {
+        const pairObj = MATCHING_PAIRS.find((p) => p.id === id);
+        if (pairObj) {
+          speakGerman(pairObj.german);
+        }
+        state.selectedGermanId = state.selectedGermanId === id ? null : id;
+      } else {
+        state.selectedSpanishId = state.selectedSpanishId === id ? null : id;
+      }
+
+      if (state.selectedGermanId && state.selectedSpanishId) {
+        const gId = state.selectedGermanId;
+        const sId = state.selectedSpanishId;
+        const pairObj = MATCHING_PAIRS.find((p) => p.id === gId);
+
+        if (gId === sId) {
+          state.matchedIds.add(gId);
+          state.matchScore += 1;
+          state.selectedGermanId = null;
+          state.selectedSpanishId = null;
+          renderMatchingBoard();
+
+          if (state.matchedIds.size === MATCHING_PAIRS.length) {
+            setMatchingFeedback(
+              `Geschafft! Du hast alle 10 Paare verbunden (${state.matchScore} richtig, ${state.matchMistakes} Fehlversuche). Super gemacht!`,
+              "is-success"
+            );
+          } else {
+            setMatchingFeedback(
+              `${FEEDBACK_MESSAGES.correct} „${pairObj.german}“ = „${pairObj.spanish}“ (${pairObj.hint}).`,
+              "is-success"
+            );
+          }
+        } else {
+          state.matchMistakes += 1;
+          renderMatchingBoard();
+          const gBtn = document.querySelector(`.match-btn[data-side="german"][data-id="${gId}"]`);
+          const sBtn = document.querySelector(`.match-btn[data-side="spanish"][data-id="${sId}"]`);
+          if (gBtn) gBtn.classList.add("is-mismatch");
+          if (sBtn) sBtn.classList.add("is-mismatch");
+          setMatchingFeedback(
+            `${FEEDBACK_MESSAGES.incorrect} Dieses Paar passt nicht zusammen. Versuche es noch einmal.`,
+            "is-error"
+          );
+          window.setTimeout(() => {
+            state.selectedGermanId = null;
+            state.selectedSpanishId = null;
+            renderMatchingBoard();
+          }, 700);
+        }
+        return;
+      }
+
+      renderMatchingBoard();
+    }
+
+    // =========================================================================
+    // 6. ÜBUNG 2: ENDUNGEN ERGÄNZEN + LERNWEG
+    // =========================================================================
+
+    function closeAllTooltips() {
+      document.querySelectorAll(".noun-wrapper.is-open").forEach((el) => {
+        el.classList.remove("is-open");
+      });
+    }
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".noun-wrapper")) {
+        closeAllTooltips();
+      }
+    });
+
+    function getFilteredExercises() {
+      if (state.activeFilter === "foundational") {
+        return GAP_FILL_EXERCISES.filter((ex) => ex.complexity === "foundational");
+      }
+      if (state.activeFilter === "complex") {
+        return GAP_FILL_EXERCISES.filter((ex) => ex.complexity === "complex");
+      }
+      if (state.activeFilter === "errors") {
+        return GAP_FILL_EXERCISES.filter((ex) => state.checkedStates[ex.id] !== "correct");
+      }
+      return GAP_FILL_EXERCISES;
+    }
+
+    function updateAdaptiveLevelDisplay() {
+      const label = document.getElementById("adaptiveLevelLabel");
+      if (state.adaptiveLevel === "complex") {
+        label.textContent = "Aufbau (Sätze mit Dativ)";
+        label.className = "badge badge-terra";
+      } else if (state.adaptiveLevel === "balanced") {
+        label.textContent = "Mittelstufe (im Aufbau)";
+        label.className = "badge";
+      } else {
+        label.textContent = "Grundstufe";
+        label.className = "badge";
+      }
+    }
+
+    function renderGapFillExercises() {
+      const container = document.getElementById("exercisesContainer");
+      container.innerHTML = "";
+
+      const list = getFilteredExercises();
+      const total = GAP_FILL_EXERCISES.length;
+      const correctTotal = Object.values(state.checkedStates).filter((s) => s === "correct").length;
+
+      document.getElementById("gapScoreSummary").textContent =
+        state.lastCheckedCount > 0 || correctTotal > 0
+          ? `${correctTotal} von ${total} richtig`
+          : `Noch nicht geprüft (0 von ${total})`;
+
+      document.getElementById("gapProgressBar").style.width = `${(correctTotal / total) * 100}%`;
+      updateAdaptiveLevelDisplay();
+
+      if (list.length === 0) {
+        const emptyBox = document.createElement("div");
+        emptyBox.className = "info-box";
+        emptyBox.textContent = "Für diese Auswahl gibt es gerade keine Sätze.";
+        container.appendChild(emptyBox);
+        return;
+      }
+
+      list.forEach((ex) => {
+        const row = document.createElement("div");
+        row.className = "exercise-row";
+        row.dataset.exId = String(ex.id);
+
+        const checkStatus = state.checkedStates[ex.id] || null;
+        if (checkStatus === "correct") row.classList.add("is-correct");
+        if (checkStatus === "incorrect") row.classList.add("is-incorrect");
+
+        const sentenceBlock = document.createElement("div");
+        sentenceBlock.className = "sentence-block";
+
+        const numSpan = document.createElement("span");
+        numSpan.className = "ex-num";
+        numSpan.textContent = `${ex.id}.`;
+
+        const iconSpan = document.createElement("span");
+        iconSpan.className = "food-icon";
+        iconSpan.textContent = ex.icon;
+        iconSpan.setAttribute("aria-hidden", "true");
+
+        sentenceBlock.append(numSpan, iconSpan);
+
+        if (ex.before) {
+          const beforeSpan = document.createElement("span");
+          beforeSpan.textContent = ex.before;
+          sentenceBlock.appendChild(beforeSpan);
+        }
+
+        const gapCluster = document.createElement("span");
+        gapCluster.className = "gap-cluster";
+
+        const stemSpan = document.createElement("span");
+        stemSpan.className = "adj-stem";
+        stemSpan.textContent = ex.stem;
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "gap-input";
+        input.maxLength = 3;
+        input.size = 3;
+        input.autocomplete = "off";
+        input.autocorrect = "off";
+        input.autocapitalize = "off";
+        input.spellcheck = false;
+        input.value = state.userAnswers[ex.id] || "";
+        input.setAttribute("aria-label", `Endung für Satz ${ex.id}, Nomen ${ex.noun}`);
+
+        if (checkStatus === "correct") input.classList.add("state-correct");
+        if (checkStatus === "incorrect") input.classList.add("state-incorrect");
+
+        input.addEventListener("input", () => {
+          state.userAnswers[ex.id] = input.value;
+          if (state.checkedStates[ex.id]) {
+            state.checkedStates[ex.id] = null;
+            input.classList.remove("state-correct", "state-incorrect");
+            row.classList.remove("is-correct", "is-incorrect");
+            const markEl = row.querySelector(".mark-symbol");
+            if (markEl) {
+              markEl.textContent = "";
+              markEl.className = "mark-symbol";
+            }
+            const expEl = row.querySelector(".item-explanation");
+            if (expEl) expEl.remove();
+          }
+        });
+
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const allInputs = Array.from(document.querySelectorAll("#exercisesContainer .gap-input"));
+            const idx = allInputs.indexOf(input);
+            if (idx >= 0 && idx < allInputs.length - 1) {
+              allInputs[idx + 1].focus();
+            }
+          }
+        });
+
+        const supSpan = document.createElement("span");
+        supSpan.className = "gap-sup";
+        supSpan.textContent = String(ex.id);
+
+        const markSpan = document.createElement("span");
+        markSpan.className = "mark-symbol";
+        if (checkStatus === "correct") {
+          markSpan.textContent = "✓";
+          markSpan.classList.add("ok");
+        } else if (checkStatus === "incorrect") {
+          markSpan.textContent = "✗";
+          markSpan.classList.add("bad");
+        }
+
+        gapCluster.append(stemSpan, input, supSpan, markSpan);
+        sentenceBlock.appendChild(gapCluster);
+
+        const nounWrapper = document.createElement("span");
+        nounWrapper.className = "noun-wrapper";
+
+        const nounBtn = document.createElement("button");
+        nounBtn.type = "button";
+        nounBtn.className = "noun-trigger";
+        nounBtn.textContent = ex.noun;
+        nounBtn.setAttribute("aria-label", `${ex.noun}: ${ex.kasus} · ${ex.genusOrNumber}`);
+
+        const tooltip = document.createElement("span");
+        tooltip.className = "noun-tooltip";
+        tooltip.role = "tooltip";
+        tooltip.textContent = `${ex.kasus} · ${ex.genusOrNumber}`;
+
+        nounBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const alreadyOpen = nounWrapper.classList.contains("is-open");
+          closeAllTooltips();
+          if (!alreadyOpen) {
+            nounWrapper.classList.add("is-open");
+          }
+        });
+
+        nounWrapper.append(nounBtn, tooltip);
+        sentenceBlock.appendChild(nounWrapper);
+
+        if (ex.after) {
+          const afterSpan = document.createElement("span");
+          afterSpan.textContent = ex.after;
+          sentenceBlock.appendChild(afterSpan);
+        }
+
+        const controls = document.createElement("div");
+        controls.className = "row-controls";
+
+        const audioBtn = document.createElement("button");
+        audioBtn.type = "button";
+        audioBtn.className = "btn btn-outline btn-small";
+        audioBtn.textContent = "🔊 Anhören";
+        audioBtn.setAttribute("aria-label", `Ganzen Satz ${ex.id} auf Deutsch anhören`);
+        audioBtn.addEventListener("click", () => speakGerman(ex.fullGerman));
+
+        controls.appendChild(audioBtn);
+        row.append(sentenceBlock, controls);
+
+        if (checkStatus === "incorrect" && state.showExplanations) {
+          const expDiv = document.createElement("div");
+          expDiv.className = "item-explanation";
+          expDiv.textContent = `${FEEDBACK_MESSAGES.explanationPrefix} ${ex.explanation}`;
+          row.appendChild(expDiv);
+        }
+
+        container.appendChild(row);
+      });
+    }
+
+    function checkAllGapAnswers() {
+      let correctCount = 0;
+      let errorCount = 0;
+
+      GAP_FILL_EXERCISES.forEach((ex) => {
+        const rawUser = state.userAnswers[ex.id] || "";
+        const normalizedUser = normalizeEnding(rawUser);
+        const expected = normalizeEnding(ex.ending);
+
+        if (normalizedUser !== "" && normalizedUser === expected) {
+          state.checkedStates[ex.id] = "correct";
+          correctCount += 1;
+        } else {
+          state.checkedStates[ex.id] = "incorrect";
+          errorCount += 1;
+        }
+      });
+
+      state.lastCheckedCount = GAP_FILL_EXERCISES.length;
+      state.lastCorrectCount = correctCount;
+
+      if (errorCount === 0) {
+        state.consecutiveErrors = 0;
+        state.consecutiveCorrect += 1;
+        state.showExplanations = false;
+        state.adaptiveLevel = "complex";
+      } else if (correctCount >= 14 && errorCount <= 6) {
+        state.consecutiveErrors = 0;
+        state.consecutiveCorrect += 1;
+        state.showExplanations = true;
+        state.adaptiveLevel = "complex";
+      } else if (errorCount >= 6) {
+        state.consecutiveErrors += 1;
+        state.consecutiveCorrect = 0;
+        state.showExplanations = true;
+        state.adaptiveLevel = "foundational";
+      } else {
+        state.consecutiveErrors = 0;
+        state.showExplanations = true;
+        state.adaptiveLevel = "balanced";
+      }
+
+      renderGapFillExercises();
+
+      const feedbackBox = document.getElementById("gapFeedback");
+      const total = GAP_FILL_EXERCISES.length;
+
+      if (errorCount === 0) {
+        feedbackBox.className = "feedback-banner is-success";
+        feedbackBox.textContent = `${correctCount} von ${total} richtig. ${FEEDBACK_MESSAGES.correct} Du kannst jetzt auch gezielt die Sätze 11–20 üben oder alles noch einmal wiederholen.`;
+      } else if (state.consecutiveErrors >= 2 || errorCount >= 8) {
+        feedbackBox.className = "feedback-banner is-error";
+        feedbackBox.innerHTML = `
+          <strong>${correctCount} von ${total} richtig.</strong> ${FEEDBACK_MESSAGES.incorrect}<br />
+          ${FEEDBACK_MESSAGES.hint} Unter den fehlerhaften Sätzen findest du kurze Erklärungen auf Spanisch und die <strong>Grundstufe (1–10)</strong> hilft beim sicheren Einstieg. Du kannst auch die <strong>Grammatik-Hilfe</strong> öffnen.
+        `;
+      } else {
+        feedbackBox.className = "feedback-banner is-error";
+        feedbackBox.innerHTML = `
+          <strong>${correctCount} von ${total} richtig.</strong> ${FEEDBACK_MESSAGES.incorrect} Sieh dir die rot markierten Felder an (auch leere Felder zählen als Fehler) und lies die Erklärung unter dem Satz.
+        `;
+      }
+    }
+
+    function resetGapFill() {
+      state.userAnswers = {};
+      state.checkedStates = {};
+      state.lastCheckedCount = 0;
+      state.lastCorrectCount = 0;
+      state.consecutiveErrors = 0;
+      state.consecutiveCorrect = 0;
+      state.adaptiveLevel = "foundational";
+      state.showExplanations = false;
+      state.hintCount = 0;
+
+      renderGapFillExercises();
+
+      const feedbackBox = document.getElementById("gapFeedback");
+      feedbackBox.className = "feedback-banner";
+      feedbackBox.textContent = "Alles ist zurückgesetzt. Fülle die Lücken aus und klicke auf Prüfen.";
+    }
+
+    function provideAdaptiveHint() {
+      state.hintCount += 1;
+      const firstUnsolved = GAP_FILL_EXERCISES.find((ex) => state.checkedStates[ex.id] !== "correct");
+      const feedbackBox = document.getElementById("gapFeedback");
+      feedbackBox.className = "feedback-banner is-info";
+
+      if (firstUnsolved) {
+        feedbackBox.innerHTML = `
+          <strong>${FEEDBACK_MESSAGES.hint}</strong> Bei Satz <strong>${firstUnsolved.id}</strong> („${firstUnsolved.noun}“) steht das Nomen im <strong>${firstUnsolved.kasus}</strong> und ist <strong>${firstUnsolved.genusOrNumber}</strong>.
+        `;
+      } else {
+        feedbackBox.textContent = `${FEEDBACK_MESSAGES.hint} Du hast schon alle Sätze richtig gelöst!`;
+      }
+    }
+
+    // =========================================================================
+    // 7. EREIGNISSE STARTEN
+    // =========================================================================
+
+    document.getElementById("btnHome").addEventListener("click", () => showScreen("start"));
+    document.getElementById("btnMatchingToStart").addEventListener("click", () => showScreen("start"));
+    document.getElementById("btnGapToStart").addEventListener("click", () => showScreen("start"));
+
+    document.getElementById("btnNavMatching").addEventListener("click", () => showScreen("matching"));
+    document.getElementById("btnStartMatching").addEventListener("click", () => showScreen("matching"));
+
+    document.getElementById("btnNavGapFill").addEventListener("click", () => showScreen("gapfill"));
+    document.getElementById("btnStartGapFill").addEventListener("click", () => showScreen("gapfill"));
+
+    document.getElementById("btnToggleGrammar").addEventListener("click", () => {
+      setGrammarOpen(!state.grammarOpen);
+    });
+    document.getElementById("btnCloseGrammar").addEventListener("click", () => {
+      setGrammarOpen(false);
+    });
+    document.getElementById("btnOpenGrammarFromGap").addEventListener("click", () => {
+      setGrammarOpen(true);
+    });
+
+    document.getElementById("btnResetMatching").addEventListener("click", initMatchingGame);
+    document.getElementById("btnCheckAnswers").addEventListener("click", checkAllGapAnswers);
+    document.getElementById("btnResetGapFill").addEventListener("click", resetGapFill);
+    document.getElementById("btnRequestHint").addEventListener("click", provideAdaptiveHint);
+
+    document.querySelectorAll(".chip-btn[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip-btn[data-filter]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        state.activeFilter = btn.dataset.filter;
+        renderGapFillExercises();
+      });
+    });
+
+    renderGrammarExamples();
+    initMatchingGame();
+    renderGapFillExercises();
+  </script>
+</body>
+</html>
